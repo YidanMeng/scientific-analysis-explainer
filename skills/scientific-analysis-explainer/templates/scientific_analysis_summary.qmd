@@ -1,0 +1,266 @@
+---
+title: "Scientific Analysis Summary"
+subtitle: "[Project or study]"
+author: "[Author or team]"
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-summary: "Show code"
+    embed-resources: false
+    df-print: paged
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: auto
+crossref:
+  fig-title: Figure
+  tbl-title: Table
+---
+
+<!--
+Copy this template into the scientific project and replace bracketed placeholders.
+Remove inapplicable sections. Do not present placeholders as verified facts.
+Prefer existing saved results; do not rerun expensive analyses solely for documentation.
+-->
+
+# Purpose and scope
+
+[State the scientific purpose, intended audience, analyses covered, and analyses excluded.]
+
+> **Verification convention:** Unresolved implementation details are labeled
+> “Not confirmed from the current project code.”
+
+# Project overview
+
+## Scientific context
+
+[Summarize the study question and design without overstating causal or confirmatory scope.]
+
+## Data and analytical units
+
+[Describe datasets, sample sizes, observation units, grouping, hierarchy, and external references.]
+
+## Analysis inventory
+
+| Analysis stage | Scientific question | Script/notebook | Main input | Contrast/target | Reference/database | Software/function | Main metric | Output | Supported interpretation | Main limitation |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [Stage] | [Question] | [Path] | [Object/file] | [Comparison] | [Reference or none] | [Implementation] | [Metric] | [File/object] | [Bounded claim] | [Limitation] |
+
+: Verified analysis inventory {#tbl-analysis-inventory}
+
+# Analytical data flow
+
+```{mermaid}
+flowchart LR
+  A["[Primary data]"] --> B["[Preprocessing]"]
+  B --> C["[Analysis 1]"]
+  B --> D["[Analysis 2]"]
+  C --> E["[Result or figure]"]
+  D --> F["[Result or figure]"]
+```
+
+[Explain branches, imported references, and saved intermediate results.]
+
+# Analysis: [Name]
+
+## Scientific question
+
+[Classify and state the exact descriptive, association, causal, prediction, classification, mechanistic, or exploratory question.]
+
+## Input data
+
+[Document files/objects, unit, sample size, variables, groups, contrasts, hierarchy, inclusion/exclusion, missingness, reference/background/training population.]
+
+## Preprocessing
+
+[Give the verified order of QC, filtering, normalization, transformation, scaling, batch handling, feature selection, splitting, and leakage safeguards. Explain why interpretation-changing steps were used.]
+
+## Method and rationale
+
+[State the estimand or prediction target, model/algorithm, assumptions, covariates, interactions, random effects, weights/offsets, regularization, resampling, multiplicity control, thresholds, and rationale.]
+
+## Software implementation
+
+| Item | Verified value |
+|---|---|
+| Language | [Value] |
+| Package/software and version | [Value] |
+| Function/command | [Value] |
+| Important arguments | [Value] |
+| Seed/configuration | [Value] |
+| Upstream object(s) | [Value] |
+| Output object(s) | [Value] |
+
+: Software provenance for [analysis] {#tbl-software-analysis}
+
+## Statistical model or algorithm
+
+$$
+[Insert\ a\ verified\ formula\ only\ when\ useful]
+$$
+
+[Define symbols and explain the algorithm in plain language.]
+
+## Key metrics
+
+### [Metric name]
+
+- **Definition and implementation:** [Formula/algorithm and exact code source.]
+- **Contributing data:** [Inputs, denominator, reference, weights.]
+- **Scale and direction:** [Units, bounds, positive/negative/zero.]
+- **Magnitude and comparison scope:** [What high/low means and valid comparisons.]
+- **Uncertainty and assumptions:** [Intervals/tests/resampling and assumptions.]
+- **Does not mean:** [Closest incorrect interpretation.]
+
+## Mathematical intuition
+
+[Explain why the calculation is structured this way, what naive alternative it improves upon, and how contrasting input patterns affect it.]
+
+## Figure or table construction
+
+| Element | Verified mapping or source |
+|---|---|
+| Generating code | [Path and code section] |
+| Input/reporting object | [Object] |
+| Filters/aggregation/order | [Operations] |
+| x / y | [Mappings] |
+| Colour / size / shape | [Mappings] |
+| Facets/panels | [Mapping] |
+| Uncertainty/significance | [Representation] |
+| Transformations/reference lines | [Details] |
+| Package/function | [Implementation] |
+| Output filename | [Path] |
+
+: Construction record for [figure/table] {#tbl-construction-analysis}
+
+```r
+# Replace with verified documentation code and add a Quarto cell label/caption
+# if this block should execute.
+```
+
+## Result
+
+### Numerical result
+
+[State what was observed, estimated, ranked, or predicted, with direction and scale.]
+
+### Statistical interpretation
+
+[State uncertainty, test evidence, multiplicity, model performance, validation, or robustness.]
+
+### Scientific interpretation
+
+[Give the bounded scientific implication.]
+
+### External-reference or prior-based inference
+
+[State which portion depends on external references, databases, priors, signatures, networks, pretrained models, or populations.]
+
+## Supported interpretation
+
+[Concise evidence-aligned wording.]
+
+## Unsupported interpretation
+
+[Name the closest tempting overclaim and explain why it is unsupported.]
+
+## Assumptions and limitations
+
+[List only limitations that materially affect this analysis or claim.]
+
+## Reproducibility record
+
+| Item | Location/value |
+|---|---|
+| Generating script/notebook | [Path/section] |
+| Upstream inputs | [Paths/objects] |
+| Saved outputs | [Paths/objects] |
+| Environment/version source | [File or command] |
+| Execution dependencies | [Dependencies/order] |
+| Unresolved details | [Items or none] |
+
+: Reproducibility record for [analysis] {#tbl-repro-analysis}
+
+<!-- Duplicate the complete “Analysis: [Name]” section for each confirmed analysis. -->
+
+# Metric glossary
+
+| Metric | Calculation | Scale/direction | Valid comparisons | Does not represent | Code source |
+|---|---|---|---|---|---|
+| [Metric] | [Definition] | [Meaning] | [Scope] | [Non-meaning] | [Path/line or function] |
+
+: Project metric glossary {#tbl-metric-glossary}
+
+# Evidence hierarchy
+
+| Evidence category | Project example | Source | Claim supported | Claim not supported |
+|---|---|---|---|---|
+| [Measured/estimated/predicted/reference/prior/validated] | [Example] | [Provenance] | [Bounded claim] | [Overclaim] |
+
+: Project-specific evidence hierarchy {#tbl-evidence-hierarchy}
+
+[Explain why the categories are ordered or kept incomparable for this project.]
+
+# Figure and table index
+
+| ID | Output | Generating code | Plot/reporting object | Main encodings | Verification status |
+|---|---|---|---|---|---|
+| [ID] | [Path] | [Path/section] | [Object] | [Mappings] | [Verified/unresolved] |
+
+: Figure and table provenance index {#tbl-output-index}
+
+# Reporting language
+
+| Avoid | Prefer | Evidence reason |
+|---|---|---|
+| [Overclaim] | [Evidence-aligned wording] | [Reason] |
+
+: Project-specific reporting language {#tbl-reporting-language}
+
+# Cross-analysis interpretation
+
+[Explain how the analyses contribute distinct, complementary evidence. Do not merge measured, modeled, reference-derived, prior-based, and visually selected findings.]
+
+# Overall limitations
+
+[Summarize only cross-cutting limitations not already handled at analysis level.]
+
+# Reproducibility appendix
+
+## Project structure and execution order
+
+[List relevant files and the verified execution/dependency order.]
+
+## External data, references, and priors
+
+| Resource | Version/date | Role | Imported or calculated | Local provenance |
+|---|---|---|---|---|
+| [Resource] | [Version] | [Use] | [Status] | [Path/URL/citation] |
+
+: External resource inventory {#tbl-external-resources}
+
+## Unresolved verification items
+
+- [Not confirmed from the current project code: ...]
+
+## Session information
+
+```r
+# Run in an R-based project:
+if (requireNamespace("sessioninfo", quietly = TRUE)) {
+  sessioninfo::session_info()
+} else {
+  sessionInfo()
+}
+```
+
+```python
+# For a Python-based project, capture the relevant environment with the
+# project’s established tool, for example `pip freeze`, `conda env export`,
+# or `uv pip freeze`. Replace this comment with the verified project command.
+```
