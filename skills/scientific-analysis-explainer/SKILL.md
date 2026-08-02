@@ -127,6 +127,30 @@ In documentation mode:
 8. Render the document and fix documentation-specific errors. Do not silently change analysis code or numbers to make rendering succeed.
 9. If code correction is requested, separate the audit finding, proposed code change, and resulting numerical changes.
 
+### Workflow diagram requirement
+
+When documentation mode includes an analysis workflow diagram, create exactly
+one complete workflow diagram with two synchronized outputs:
+
+1. A static SVG for embedding in the Quarto report.
+2. An interactive HTML version with draggable nodes and automatically updating
+   edges.
+
+Both outputs must use the same node and edge definitions. Do not split the
+workflow into multiple diagrams. Use a clean fixed layout for the static
+version, with grouped stages, orthogonal or minimally crossing edges, and
+English figure labels unless the user requests another language. The
+interactive version should start from the same layout and allow the user to
+drag boxes without changing the workflow semantics.
+
+Use descriptive output names such as:
+
+- `analysis-workflow.svg`
+- `analysis-workflow.html`
+
+If an interactive diagram cannot be produced in the current environment,
+create the static SVG and report the limitation explicitly.
+
 ## Validate before completion
 
 Check:
@@ -150,6 +174,9 @@ Report validation performed, failures, and unresolved issues. Never claim succes
 - **Audit**: audit summary, maps/inventories, unresolved details, proposed outline.
 - **Explanation**: verified analytical chain, metric/visual explanation, supported and unsupported interpretations, provenance.
 - **Documentation**: audit summary, completed source document, rendered output, validation report, unresolved issues.
+- **Documentation with a workflow diagram**: the completed source document,
+  one static workflow SVG, one draggable workflow HTML, and a validation note
+  confirming that both versions contain the same nodes and edges.
 - **Review**: evidence-backed findings with precise source locations and recommended language.
 - **Presentation**: concise slide-ready structure plus evidence/limitation language.
 
@@ -158,5 +185,6 @@ Example invocations:
 - `Use $scientific-analysis-explainer in audit mode for this project.`
 - `Use $scientific-analysis-explainer to explain how this figure was generated.`
 - `Use $scientific-analysis-explainer to document all analyses in a Quarto report.`
+- `Use $scientific-analysis-explainer in documentation mode to create the verified analysis report and exactly one complete workflow diagram with synchronized static SVG and draggable HTML versions.`
 - `Use $scientific-analysis-explainer to review whether my Results claims are supported by the code.`
 - `Use $scientific-analysis-explainer to convert the verified explanation into presentation slides.`

@@ -1,4 +1,4 @@
 interface:
   display_name: "Scientific Analysis Explainer"
   short_description: "Audit and explain scientific analyses clearly"
-  default_prompt: "Use $scientific-analysis-explainer to audit and explain this scientific analysis from question through reproducibility."
+  default_prompt: "Use $scientific-analysis-explainer to audit and document this scientific analysis, including one complete workflow diagram with synchronized static SVG and draggable HTML versions."
